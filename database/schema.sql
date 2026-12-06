@@ -7,29 +7,28 @@
 *
 * TODO:
 * - fine tune varchar sizes
-* - fill in the not nulls
 * - fine tune the enums naming
 */
 
 create table if not exists user (
     id varchar(36) primary key, -- uuid - needs to be generated via backend
-    username varchar(255),
-    pwd varchar(255), -- password hash
-    role enum('admin', 'editor')
+    username varchar(255) not null,
+    pwd varchar(255) not null, -- password hash
+    role enum('admin', 'editor') not null
 );
 
 create table if not exists unit (
     id varchar(36) primary key, -- uuid
-    name varchar(255),
+    name varchar(255) not null,
     banner_url varchar(2048),
     description_md text, -- markdown in plaintext
-    url_slug varchar(255)
+    url_slug varchar(255) not null
 );
 
 create table if not exists meeting (
     id varchar(36) primary key, -- uuid
-    unit_id varchar(36),
-    name varchar(255),
+    unit_id varchar(36) not null,
+    name varchar(255) not null,
     time varchar(255),
     contact varchar(255),
     constraint fk_meeting_unit
@@ -40,6 +39,7 @@ create table if not exists meeting (
 
 create table if not exists contact (
     id varchar(36) primary key, -- uuid
+    name varchar(255) not null,
     tel_number varchar(16), -- format "+420 xxx xxx xxx"
     email varchar(320),
     photo_url varchar(2048)
@@ -49,8 +49,8 @@ create table if not exists unit_contact (
     unit_id varchar(36) not null,
     contact_id varchar(36) not null,
     primary key (unit_id, contact_id),
-    type enum('leader', 'reporter'),
-    role_display varchar(255),
+    type enum('leader', 'reporter') not null,
+    role_display varchar(255) not null,
     constraint fk_unit_contact_unit
         foreign key (unit_id) references unit (id)
         on update cascade
