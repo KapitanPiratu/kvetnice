@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
-import PublicLayout from "../../layouts/PublicLayout.vue";
-import HomeView from "../../views/HomeView.vue";
-import ClubhouseView from "../../views/ClubhouseView.vue";
-import UnitDetailView from "../../views/UnitDetailView.vue";
-import AdminLayout from "../../layouts/AdminLayout.vue";
+import PublicLayout from "../layouts/PublicLayout.vue";
+import HomeView from "../views/HomeView.vue";
+import ClubhouseView from "../views/ClubhouseView.vue";
+import UnitDetailView from "../views/UnitDetailView.vue";
+import AdminLayout from "../layouts/AdminLayout.vue";
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
