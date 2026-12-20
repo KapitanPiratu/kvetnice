@@ -1,7 +1,26 @@
-<script setup></script>
+<script setup>
+import HeroSection from "@/components/home/HeroSection.vue";
+import UnitsSection from "@/components/home/UnitsSection.vue";
+import AboutSection from "@/components/home/AboutSection.vue";
+import ContactSection from "@/components/home/ContactSection.vue";
+import ClubhouseSection from "@/components/home/ClubhouseSection.vue";
+import SponsorsSection from "@/components/home/SponsorsSection.vue";
+</script>
 
 <template>
-    <h1>Home</h1>
+    <div class="sections">
+        <HeroSection />
+        <UnitsSection />
+        <AboutSection />
+        <ContactSection />
+        <ClubhouseSection />
+        <SponsorsSection />
+    </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.sections > div {
+    width: 100vw;
+    height: 100vh;
+}
+</style>
