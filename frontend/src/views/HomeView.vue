@@ -22,5 +22,6 @@ import SponsorsSection from "@/components/home/SponsorsSection.vue";
 .sections > div {
     width: 100vw;
     height: 100vh;
+    position: relative;
 }
 </style>
